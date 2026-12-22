@@ -88,7 +88,7 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
 
     return (
         <>
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm select-none pointer-events-auto">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm select-none pointer-events-auto">
             <div className="max-w-xs w-full bg-blue-haze-200 p-8 rounded-2xl
             shadow-2xl  flex flex-col text-center
             items-center space-y-6 border border-gray-100">
