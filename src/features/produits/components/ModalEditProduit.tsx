@@ -2,6 +2,7 @@ import type {ProduitDto, UpdateProduitDto} from "../types";
 import Button from "../../../components/Button.tsx";
 import React, {type SyntheticEvent, useState} from "react";
 import FormInputs from "../../../components/FormInputs.tsx";
+import DateExpirationInput from "./DateExpirationInput.tsx";
 import axios from "axios";
 import type {ErreurResponseDto} from "../../auth/types";
 import axiosClient from "../../../api/axiosClient.ts";
@@ -33,8 +34,7 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
     }[] = [
         { id: 1, name: "quantite", type: "number", placeholder: produit.quantite.toString(), label: "Quantité"},
         { id: 2, name: "quantiteMinimal", type: "number", placeholder: produit.quantiteMinimal.toString(), label: "Quantite Minimal"},
-        { id: 3, name: "dateLimiteConsommation", type: "date", placeholder: produit.dateLimiteConsommation, label: "Date Limite De Consommation"},
-        { id: 4, name: "notes", type: "text", placeholder: produit.notes || '', label: "Notes (Facultatif)", maxLength: 100}
+        { id: 3, name: "notes", type: "text", placeholder: produit.notes || '', label: "Notes (Facultatif)", maxLength: 100}
     ]
 
     const handleModProduit = async (e: SyntheticEvent<HTMLFormElement>)=>{
@@ -85,11 +85,14 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
         const fieldName = e.target.name as keyof UpdateProduitDto;
         setValues({ ...values, [fieldName]: e.target.value });
     }
+    const handleDateChange = (dateISO: string) => {
+        setValues((prev) => ({ ...prev, dateLimiteConsommation: dateISO }));
+    }
 
     return (
         <>
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm select-none pointer-events-auto">
-            <div className="max-w-xs w-full bg-blue-haze-200 p-8 rounded-2xl
+            <div className="max-w-xs w-full max-h-[90vh] overflow-y-auto bg-blue-haze-200 p-8 rounded-2xl
             shadow-2xl  flex flex-col text-center
             items-center space-y-6 border border-gray-100">
                 <h1 className={"titre mb-0"}>Modifier le produit</h1>
@@ -113,7 +116,24 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
                 </div>
                 <form onSubmit={handleModProduit}
                     className="forms-style">
-                    {inputs.map((input) => (
+                    {inputs.slice(0, 2).map((input) => (
+                        <FormInputs
+                            key={input.id}
+                            placeholder={input.placeholder}
+                            type={input.type}
+                            value={values[input.name]}
+                            onChange={onchange}
+                            name={input.name}
+                            label={input.label}
+                            maxLength={input.maxLength}
+                            />
+                        ))}
+                    <DateExpirationInput
+                        value={values.dateLimiteConsommation}
+                        onChange={handleDateChange}
+                        placeholder={produit.dateLimiteConsommation}
+                    />
+                    {inputs.slice(2).map((input) => (
                         <FormInputs
                             key={input.id}
                             placeholder={input.placeholder}
