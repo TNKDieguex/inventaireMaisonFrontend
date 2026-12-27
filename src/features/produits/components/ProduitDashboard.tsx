@@ -10,7 +10,7 @@ import {
 import type {ErreurResponseDto} from "../../auth/types";
 import axios from "axios";
 import {fetchAndCacheProduits} from "../../../utils/ProduitCache.ts";
-import {calculerJoursRestants} from "../../../utils/ExportMethodes.ts";
+import {calculerJoursRestants, DELAI_ALERTE_JOURS, estProduitUrgent} from "../../../utils/ExportMethodes.ts";
 
 const ProduitDashboard = () => {
     const navigate = useNavigate();
@@ -34,21 +34,25 @@ const ProduitDashboard = () => {
 
     const stats = useMemo(()=>{
         if (!listeProduits || listeProduits.length === 0) {
-            return { total: 0, stockFaible: 0, perime: 0, proche: 0 };
+            return { total: 0, stockFaible: 0, perime: 0, proche: 0, urgents: 0 };
         }
 
         let stockFaible = 0;
         let perime = 0;
         let proche = 0;
+        let urgents = 0;
 
         listeProduits.forEach(p => {
             if (p.quantite <= p.quantiteMinimal) stockFaible++;
-            const jours = calculerJoursRestants(p.dateLimiteConsommation);
-            if (jours <= 0) perime++;
-            else if (jours <= 7) proche++;
+            if (p.dateLimiteConsommation) {
+                const jours = calculerJoursRestants(p.dateLimiteConsommation);
+                if (jours <= 0) perime++;
+                else if (jours <= DELAI_ALERTE_JOURS) proche++;
+            }
+            if (estProduitUrgent(p)) urgents++;
         });
 
-        return { total: listeProduits.length, stockFaible, perime, proche };
+        return { total: listeProduits.length, stockFaible, perime, proche, urgents };
     }, [listeProduits]);
 
     const fetchListeProduitsAndFamille = useCallback(async () => {
@@ -218,9 +222,9 @@ const ProduitDashboard = () => {
 
                             <div className={"flex flex-col justify-between items-center gap-2"}>
                                 <p className="font-bold text-gray-800">Liste des produits d'urgence</p>
-                                {stats.perime + stats.proche > 0 && (
+                                {stats.urgents > 0 && (
                                     <span className="px-2.5 py-0.5 text-xs font-bold bg-red-100 text-red-600 rounded-full">
-                                            {stats.perime + stats.proche} Alerte(s)
+                                            {stats.urgents} {stats.urgents > 1 ? 'Alertes' : 'Alerte'}
                                         </span>
                                 )}
                                 <svg className={"size-9"}><use href={"/sprite.svg#alert"}/></svg>

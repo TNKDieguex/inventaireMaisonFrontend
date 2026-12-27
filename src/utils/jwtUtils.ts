@@ -82,13 +82,22 @@ export const fetchFamilleAndPutCache = async (familleUuid: string | null) : Prom
 
 export const getShoppingListFromCache = (familleUuid: string | null): { manualItems: ManualItem[], checkedItems: string[] } => {
     if (!familleUuid) return { manualItems: [], checkedItems: [] };
-    const manualItems = JSON.parse(sessionStorage.getItem(`shopping_list_manual_${familleUuid}`) || '[]') as ManualItem[];
-    const checkedItems = JSON.parse(sessionStorage.getItem(`shopping_list_checked_${familleUuid}`) || '[]') as string[];
-    return { manualItems, checkedItems };
+    try {
+        const manualItems = JSON.parse(localStorage.getItem(`shopping_list_manual_${familleUuid}`) || '[]') as ManualItem[];
+        const checkedItems = JSON.parse(localStorage.getItem(`shopping_list_checked_${familleUuid}`) || '[]') as string[];
+        return {
+            manualItems: Array.isArray(manualItems) ? manualItems : [],
+            checkedItems: Array.isArray(checkedItems) ? checkedItems : [],
+        };
+    } catch {
+        localStorage.removeItem(`shopping_list_manual_${familleUuid}`);
+        localStorage.removeItem(`shopping_list_checked_${familleUuid}`);
+        return { manualItems: [], checkedItems: [] };
+    }
 };
 
 export const saveShoppingListToCache = (familleUuid: string | null, manualItems: ManualItem[], checkedItems: Set<string>) => {
     if (!familleUuid) return;
-    sessionStorage.setItem(`shopping_list_manual_${familleUuid}`, JSON.stringify(manualItems));
-    sessionStorage.setItem(`shopping_list_checked_${familleUuid}`, JSON.stringify(Array.from(checkedItems)));
+    localStorage.setItem(`shopping_list_manual_${familleUuid}`, JSON.stringify(manualItems));
+    localStorage.setItem(`shopping_list_checked_${familleUuid}`, JSON.stringify(Array.from(checkedItems)));
 };

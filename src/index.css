@@ -126,7 +126,45 @@
     @apply w-full max-w-md space-y-6 bg-blue-haze-200 p-8 rounded-2xl shadow-md border border-blue-haze-100 text-center
 }
 .forms-style{
-    @apply grid gap-2 w-full max-w-sm mx-auto
+    @apply grid gap-3 w-full max-w-sm mx-auto
+}
+.date-mode-toggle{
+    @apply grid grid-cols-2 gap-1 p-1 mb-5 rounded-lg bg-blue-haze-300/70 border border-blue-haze-400/50
+}
+.date-mode-btn{
+    @apply px-2 py-2 text-xs font-semibold rounded-md transition-all duration-200 cursor-pointer text-blue-haze-800 hover:text-blue-haze-title
+}
+.date-mode-btn-active{
+    @apply bg-blue-haze-600 text-white shadow-sm hover:text-white
+}
+.date-preview-box{
+    @apply mb-2 px-3 py-2 rounded-lg bg-blue-haze-50 border border-blue-haze-300 text-xs text-slate-700 text-left space-y-0.5
+}
+
+/*modals*/
+.modal-overlay{
+    @apply fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-gray-900/70 backdrop-blur-sm sm:p-4 select-none pointer-events-auto
+}
+.modal-overlay-dialog{
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-blue-haze-900/30 backdrop-blur-sm p-4 select-none pointer-events-auto
+}
+.modal-sheet{
+    @apply w-full sm:max-w-md max-h-[88dvh] bg-blue-haze-200 rounded-t-2xl sm:rounded-2xl shadow-2xl border border-blue-haze-100 flex flex-col overflow-hidden
+}
+.modal-dialog{
+    @apply w-full max-w-sm bg-blue-haze-200 p-6 rounded-2xl shadow-2xl border border-blue-haze-100 flex flex-col items-center text-center space-y-5
+}
+.modal-handle{
+    @apply w-10 h-1.5 rounded-full bg-blue-haze-400/70 mx-auto mb-3 sm:hidden
+}
+.modal-header{
+    @apply px-5 pt-4 pb-3 sm:px-6 sm:pt-6 border-b border-blue-haze-300/70 text-center shrink-0
+}
+.modal-body{
+    @apply px-5 pt-5 pb-4 sm:px-6 overflow-y-auto flex-1
+}
+.modal-footer{
+    @apply px-5 py-3.5 sm:px-6 border-t border-blue-haze-300/70 bg-blue-haze-200 shrink-0 space-y-2
 }
 
 /*produits*/
@@ -141,6 +179,27 @@
 }
 .produit-date{
     @apply px-2 py-0.5 bg-gray-50 text-gray-600 rounded-lg border border-blue-haze-100
+}
+.search-bar{
+    @apply relative flex items-center w-full
+}
+.search-bar-input{
+    @apply w-full pl-10 pr-9 py-2.5 text-sm text-slate-700 bg-blue-haze-50 border border-blue-haze-300 rounded-xl shadow-xs outline-none transition-all placeholder:text-slate-400 focus:border-blue-haze-600 focus:bg-white focus:ring-2 focus:ring-blue-haze-200 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none
+}
+.filter-chip{
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border whitespace-nowrap transition-all duration-200 cursor-pointer capitalize shadow-xs bg-blue-haze-50 border-blue-haze-200 text-slate-600 hover:bg-blue-haze-100 hover:border-blue-haze-300 hover:text-blue-haze-title
+}
+.filter-chip-active{
+    @apply bg-blue-haze-600 border-blue-haze-600 text-white font-bold shadow-sm hover:bg-blue-haze-700 hover:border-blue-haze-700 hover:text-white
+}
+.filter-chip-badge{
+    @apply px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-blue-haze-200/80 text-blue-haze-800 font-bold
+}
+.filter-chip-badge-active{
+    @apply bg-white/25 text-white
+}
+.empty-state{
+    @apply flex flex-col items-center justify-center text-center gap-3 p-8 my-4 rounded-2xl bg-blue-haze-50 border border-dashed border-blue-haze-300 shadow-xs
 }
 
 /*animation shimmer*/
