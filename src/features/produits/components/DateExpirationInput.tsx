@@ -85,10 +85,10 @@ const DateExpirationInput = ({
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     name="dateLimiteConsommation"
-                    label="Date Limite De Consommation"
+                    label="Date d'expiration"
                 />
             ) : (
-                <div className="w-full">
+                <div className="w-full space-y-3">
                     <FormInputs
                         placeholder="1"
                         type="number"
