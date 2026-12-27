@@ -1,5 +1,6 @@
 import type {ProduitDto, UpdateProduitDto} from "../types";
 import Button from "../../../components/Button.tsx";
+import Modal from "../../../components/Modal.tsx";
 import React, {type SyntheticEvent, useState} from "react";
 import FormInputs from "../../../components/FormInputs.tsx";
 import DateExpirationInput from "./DateExpirationInput.tsx";
@@ -91,31 +92,45 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
 
     return (
         <>
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm select-none pointer-events-auto">
-            <div className="max-w-xs w-full max-h-[90vh] overflow-y-auto bg-blue-haze-200 p-8 rounded-2xl
-            shadow-2xl  flex flex-col text-center
-            items-center space-y-6 border border-gray-100">
-                <h1 className={"titre mb-0"}>Modifier le produit</h1>
-                <div className="w-full flex flex-row items-center justify-between gap-4 border-b border-blue-haze-300 pb-4">
-                    <div className="flex flex-col text-left">
-                        <h2 className="texte text-gray-900 leading-tight">
-                            {produit.nom.charAt(0).toUpperCase() + produit.nom.slice(1)}
-                        </h2>
-                        <h2 className="sous-texte text-xs uppercase tracking-wider font-bold mt-0.5">
-                            {produit.categorieProduit.toString().toLowerCase().replace(/_/g, ' ')}
-                        </h2>
+            <Modal
+                title="Modifier le produit"
+                onClose={isEditing}
+                headerExtra={
+                    <div className="w-full flex flex-row items-center justify-between gap-4">
+                        <div className="flex flex-col text-left">
+                            <h2 className="texte text-gray-900 leading-tight">
+                                {produit.nom.charAt(0).toUpperCase() + produit.nom.slice(1)}
+                            </h2>
+                            <h2 className="sous-texte text-xs uppercase tracking-wider font-bold mt-0.5">
+                                {produit.categorieProduit.toString().toLowerCase().replace(/_/g, ' ')}
+                            </h2>
+                        </div>
+                        <div className="flex items-center shrink-0">
+                            <Button
+                                type="button"
+                                variant="danger"
+                                onClick={() => setValidation(true)}
+                            >
+                                <svg className="size-5"><use href="/sprite.svg#trash" /></svg>
+                            </Button>
+                        </div>
                     </div>
-                    <div className="flex items-center shrink-0">
-                        <Button
-                            type="button"
-                            variant="danger"
-                            onClick={() => setValidation(true)}>
-                            <svg className={"size-5"}><use href={"/sprite.svg#trash"}/></svg>
-                        </Button>
-                    </div>
-                </div>
-                <form onSubmit={handleModProduit}
-                    className="forms-style">
+                }
+                footer={
+                    <>
+                        {error && <p className="error text-center">{error}</p>}
+                        <div className="flex flex-row gap-2">
+                            <Button type="submit" form="edit-produit-form" variant="primary" fullWidth>
+                                Confirmer
+                            </Button>
+                            <Button type="button" variant="outline" onClick={isEditing} fullWidth>
+                                Annuler
+                            </Button>
+                        </div>
+                    </>
+                }
+            >
+                <form id="edit-produit-form" onSubmit={handleModProduit} className="forms-style">
                     {inputs.slice(0, 2).map((input) => (
                         <FormInputs
                             key={input.id}
@@ -126,8 +141,8 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
                             name={input.name}
                             label={input.label}
                             maxLength={input.maxLength}
-                            />
-                        ))}
+                        />
+                    ))}
                     <DateExpirationInput
                         value={values.dateLimiteConsommation}
                         onChange={handleDateChange}
@@ -143,39 +158,28 @@ const ModalEditProduit = ({produit, isEditing, onSuccess}:
                             name={input.name}
                             label={input.label}
                             maxLength={input.maxLength}
-                            />
-                        ))}
-                        {error && (
-                            <p className="error">
-                                {error}
-                            </p>
-                        )}
-                        <div className={"p-2 flex flex-row gap-2"}>
-                            <Button type="submit" variant={"primary"} fullWidth>
-                                Confirmer
+                        />
+                    ))}
+                </form>
+            </Modal>
+
+            {validation && (
+                <Modal
+                    variant="dialog"
+                    title="Voulez-vous vraiment supprimer ce produit ?"
+                    onClose={() => setValidation(false)}
+                    footer={
+                        <div className="flex flex-row gap-2">
+                            <Button type="button" variant="primary" fullWidth onClick={handleDeleteProduit}>
+                                Oui
                             </Button>
-                            <Button type="button" variant={"outline"} onClick={isEditing} fullWidth>
-                                Annuler
+                            <Button type="button" variant="danger" fullWidth onClick={() => setValidation(false)}>
+                                Non
                             </Button>
                         </div>
-                </form>
-            </div>
-        </div>
-            {validation && <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-haze-900/20 backdrop-blur-sm select-none pointer-events-auto">
-                <div className="bg-blue-haze-200 p-8 rounded-2xl
-            shadow-2xl max-w-sm w-full mx-4 flex flex-col
-            items-center text-center space-y-6 border border-blue-haze-100">
-                    <h1 className={"titre"}>Voulez-vous vraiment supprimer ce produit ?</h1>
-                    <div className={"flex flex-row gap-2"}>
-                        <Button type={"button"} variant={"primary"} fullWidth onClick={handleDeleteProduit}>
-                            Oui
-                        </Button>
-                        <Button type={"button"} variant={"danger"} fullWidth onClick={()=>{setValidation(false)}}>
-                            Non
-                        </Button>
-                    </div>
-                </div>
-            </div>}
+                    }
+                />
+            )}
         </>
     );
 };

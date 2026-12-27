@@ -1,4 +1,5 @@
 import Button from "../../../components/Button.tsx";
+import Modal from "../../../components/Modal.tsx";
 import {CategorieProduit, type CreateProduitDto} from "../types";
 import React, {type SyntheticEvent, useState} from "react";
 import FormInputs from "../../../components/FormInputs.tsx";
@@ -58,62 +59,57 @@ const ModalAddProduit = ({switcherModal, onSuccess}: {switcherModal: ()=>void, o
 
 
     return (
-        <>
-            <div className={"fixed inset-0 z-50 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm select-none pointer-events-auto"}>
-                <div className={"max-w-xs w-full max-h-[90vh] overflow-y-auto bg-blue-haze-200 p-8 rounded-2xl " +
-                    "shadow-2xl  flex flex-col text-center items-center " +
-                    "space-y-6 border border-gray-100"}>
-                    <h1 className={"titre mb-0"}>Ajouter Produit</h1>
-                    <form onSubmit={hanldeAjouterProduitListe} className="w-full">
-                        {inputs.slice(0, 4).map((input) => (
-                            <FormInputs
-                                key={input.id}
-                                placeholder={input.placeholder}
-                                type={input.type}
-                                value={values[input.name]}
-                                onChange={onchange}
-                                name={input.name}
-                                label={input.label}
-                                maxLength={input.maxLength}
-                                options={input.options}
-                            />
-                        ))}
-                        <DateExpirationInput
-                            value={values.dateLimiteConsommation}
-                            onChange={handleDateChange}
-                        />
-                        {inputs.slice(4).map((input) => (
-                            <FormInputs
-                                key={input.id}
-                                placeholder={input.placeholder}
-                                type={input.type}
-                                value={values[input.name]}
-                                onChange={onchange}
-                                name={input.name}
-                                label={input.label}
-                                maxLength={input.maxLength}
-                                options={input.options}
-                            />
-                        ))}
-                        {error && (
-                            <p className="error">
-                                {error}
-                            </p>
-                        )}
-                        <div className={"p-2 flex flex-row gap-2"}>
-                            <Button variant={"primary"} type={"submit"} fullWidth>
-                                Confirmer
-                            </Button>
-                            <Button variant={"outline"} type={"button"} fullWidth onClick={switcherModal}>
-                                Annuler
-                            </Button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-
-        </>
+        <Modal
+            title="Ajouter Produit"
+            onClose={switcherModal}
+            zIndexClass="z-50"
+            footer={
+                <>
+                    {error && <p className="error text-center">{error}</p>}
+                    <div className="flex flex-row gap-2">
+                        <Button variant="primary" type="submit" form="add-produit-form" fullWidth>
+                            Confirmer
+                        </Button>
+                        <Button variant="outline" type="button" fullWidth onClick={switcherModal}>
+                            Annuler
+                        </Button>
+                    </div>
+                </>
+            }
+        >
+            <form id="add-produit-form" onSubmit={hanldeAjouterProduitListe} className="forms-style">
+                {inputs.slice(0, 4).map((input) => (
+                    <FormInputs
+                        key={input.id}
+                        placeholder={input.placeholder}
+                        type={input.type}
+                        value={values[input.name]}
+                        onChange={onchange}
+                        name={input.name}
+                        label={input.label}
+                        maxLength={input.maxLength}
+                        options={input.options}
+                    />
+                ))}
+                <DateExpirationInput
+                    value={values.dateLimiteConsommation}
+                    onChange={handleDateChange}
+                />
+                {inputs.slice(4).map((input) => (
+                    <FormInputs
+                        key={input.id}
+                        placeholder={input.placeholder}
+                        type={input.type}
+                        value={values[input.name]}
+                        onChange={onchange}
+                        name={input.name}
+                        label={input.label}
+                        maxLength={input.maxLength}
+                        options={input.options}
+                    />
+                ))}
+            </form>
+        </Modal>
     );
 };
 
