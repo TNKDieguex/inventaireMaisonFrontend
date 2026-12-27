@@ -8,6 +8,7 @@ import ItemProduit from "./ItemProduit.tsx";
 import {fetchAndCacheProduits} from "../../../utils/ProduitCache.ts";
 import {useNavigate} from "react-router-dom";
 import Button from "../../../components/Button.tsx";
+import EmptyState from "../../../components/EmptyState.tsx";
 
 const ListeProduitsUrgentes = () => {
     const navigate = useNavigate();
@@ -91,9 +92,15 @@ const ListeProduitsUrgentes = () => {
                                 <ItemProduit key={produit.uuid} produit={produit} onSuccess={handleItemMutation}/>
                             )
                         )):(
-                        <p className={"text-gray-500"}>
-                            Aucun produit proche à la date d'éxpiration ou quantité minimal pour le moment
-                        </p>
+                        <EmptyState
+                            icon="check"
+                            tone="success"
+                            title="Tout est sous contrôle !"
+                            description="Aucun produit n'est en stock faible ou proche de sa date d'expiration pour le moment."
+                            actionLabel="Voir tout l'inventaire"
+                            actionVariant="outline"
+                            onAction={() => navigate('/produits')}
+                        />
                     )}
                 </div>
             </>)}
