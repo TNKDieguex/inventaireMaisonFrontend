@@ -5,17 +5,28 @@ import React, {type SyntheticEvent, useState} from "react";
 import FormInputs from "../../../components/FormInputs.tsx";
 import DateExpirationInput from "./DateExpirationInput.tsx";
 
-const ModalAddProduit = ({switcherModal, onSuccess}: {switcherModal: ()=>void, onSuccess: (produit: CreateProduitDto)=>void}) => {
-    const [error, setError] = useState('');
+interface ModalAddProduitProps {
+    switcherModal: () => void;
+    onSuccess: (produit: CreateProduitDto) => void;
+    initialValues?: CreateProduitDto;
+}
 
-    const [values, setValues] = useState<CreateProduitDto>({
-        nom: '',
-        categorieProduit: CategorieProduit.AUTRES,
-        quantite: 0,
-        quantiteMinimal: 0,
-        dateLimiteConsommation: '',
-        notes:'',
-    });
+const ModalAddProduit = ({switcherModal, onSuccess, initialValues}: ModalAddProduitProps) => {
+    const [error, setError] = useState('');
+    const isEditMode = Boolean(initialValues);
+
+    const [values, setValues] = useState<CreateProduitDto>(
+        initialValues
+            ? { ...initialValues, notes: initialValues.notes || '' }
+            : {
+                nom: '',
+                categorieProduit: CategorieProduit.AUTRES,
+                quantite: 0,
+                quantiteMinimal: 0,
+                dateLimiteConsommation: '',
+                notes: '',
+            }
+    );
 
     const inputs = [
         { id: 1, name: "nom" as const, type: "text", placeholder: "Ex: Lait", label: "Nom" },
@@ -60,7 +71,7 @@ const ModalAddProduit = ({switcherModal, onSuccess}: {switcherModal: ()=>void, o
 
     return (
         <Modal
-            title="Ajouter Produit"
+            title={isEditMode ? "Modifier le produit" : "Ajouter un produit"}
             onClose={switcherModal}
             zIndexClass="z-50"
             footer={
